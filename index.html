@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MotorSes – Yasal / Legal</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1115);--ink:light-dark(#0f172a,#e6e8ec);--mute:light-dark(#5b6478,#9aa3b2);--line:light-dark(#e4e8f0,#262a33);--acc:#2563eb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center}
+.lang{display:flex;gap:4px;background:light-dark(#eef2f8,#1b1e25);padding:4px;border-radius:12px}
+.lang a{padding:6px 12px;border-radius:9px;color:var(--mute);text-decoration:none;font-size:14px;font-weight:600}
+.lang a.on{background:var(--bg);color:var(--ink)}
+h1{font-size:34px;line-height:1.1;margin:24px 0 6px}
+h2{font-size:20px;margin:32px 0 8px}
+p,li{color:var(--ink)}
+.meta{color:var(--mute);font-size:14px}
+ul{padding-inline-start:20px}
+a{color:var(--acc)}
+section[lang]{display:none}section[lang].on{display:block}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-5 3 10 3-10 3 10 2-5h4"/></svg></span>MotorSes</div>
+ <nav class="lang" aria-label="Dil / Language"><a href="#tr" data-l="tr" class="on">Türkçe</a><a href="#en" data-l="en">English</a></nav>
+</header>
+
+<section lang="tr" class="on"><h1>MotorSes</h1><p>Yasal metinler</p><ul><li><a href="privacy.html">Gizlilik Politikası</a></li><li><a href="terms.html">Kullanım Koşulları</a></li></ul><p>İletişim: <a href="mailto:birbey2535@gmail.com">birbey2535@gmail.com</a></p></section>
+<section lang="en"><h1>MotorSes</h1><p>Legal documents</p><ul><li><a href="privacy.html#en">Privacy Policy</a></li><li><a href="terms.html#en">Terms of Use</a></li></ul><p>Contact: <a href="mailto:birbey2535@gmail.com">birbey2535@gmail.com</a></p></section>
+</main>
+<script>
+{const show=l=>{document.querySelectorAll('section[lang]').forEach(s=>s.classList.toggle('on',s.lang===l));document.querySelectorAll('.lang a').forEach(a=>a.classList.toggle('on',a.dataset.l===l));document.documentElement.lang=l};
+const pick=()=>show(location.hash==='#en'?'en':location.hash==='#tr'?'tr':(navigator.language||'').startsWith('tr')?'tr':'en');
+addEventListener('hashchange',pick);pick();}
+</script>
+</body>
+</html>
