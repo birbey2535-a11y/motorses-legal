@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motora AI – Sesli Arıza Tespiti</title>
+<meta name="description" content="Aracının sesini dinlet, arızayı tespit et. iPhone ve Android için indir.">
+<meta property="og:title" content="Motora AI – Sesli Arıza Tespiti">
+<meta property="og:description" content="Aracının sesini dinlet, arızayı tespit et.">
+<meta property="og:image" content="https://birbey2535-a11y.github.io/motorses-legal/indir/paylas.png">
+<link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#001D43;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;min-height:100svh;display:flex;justify-content:center}
+main{width:100%;max-width:440px;padding:28px 22px 32px;display:flex;flex-direction:column;gap:22px}
+header{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
+header img{width:52px;height:52px;border-radius:12px;border:1px solid #ffffff30}
+h1{font-size:clamp(30px,9.2vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h1 b{color:#FFD60A;display:block}
+.hero{width:100%;height:auto;aspect-ratio:1170/990;display:block;border-radius:26px}
+nav{display:flex;flex-direction:column;gap:12px}
+a.b{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:16px;font-size:18px;font-weight:700;text-decoration:none;background:#FFD60A;color:#001D43}
+a.b.alt{background:none;color:#fff;border:2px solid #ffffff66}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+p{font-size:15px;line-height:1.5;color:#c9d5e8}
+</style></head><body><main>
+<header><img src="logo.png" alt="">Motora AI</header>
+<h1><span id="h1">Aracının sesini dinlet,</span> <b id="h2">arızayı tespit et</b></h1>
+<img class="hero" id="hero" src="hero_tr.webp" width="1170" height="990" alt="">
+<nav id="nav">
+<a class="b" id="ios" href="https://apps.apple.com/app/id6847238491">iPhone için indir</a>
+<a class="b" id="android" href="https://play.google.com/store/apps/details?id=com.birbey.carai">Android için indir</a>
+</nav>
+<p id="p">Yapay zekâ olası arızayı gösterir. Kesin teşhis için ustanıza danışın.</p>
+</main><script>
+var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),and=/Android/.test(ua),$=function(i){return document.getElementById(i)};
+if(!/^tr/i.test(navigator.language||'tr')){
+ document.documentElement.lang='en';document.title='Motora AI: Car Sound Diagnosis';
+ $('h1').textContent='Play your car’s sound,';$('h2').textContent='find the fault';
+ $('hero').src='hero_en.webp';$('ios').textContent='Get it for iPhone';$('android').textContent='Get it for Android';
+ $('p').textContent='AI shows the likely fault. See a mechanic for a definite diagnosis.';
+}
+if(ios)$('android').classList.add('alt');
+if(and){$('ios').classList.add('alt');$('nav').prepend($('android'));}
+// Telefona uygun mağazayı bir kez kendiliğinden aç; açılmazsa düğmeler durur.
+var seen=false;try{seen=sessionStorage.getItem('m');sessionStorage.setItem('m','1')}catch(e){}
+if((ios||and)&&!seen&&!/[?&]dur/.test(location.search))setTimeout(function(){location.href=$(ios?'ios':'android').href},1200);
+</script></body></html>
