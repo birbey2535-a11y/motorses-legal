@@ -20,11 +20,22 @@ nav{display:flex;flex-direction:column;gap:12px}
 a.b{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:16px;font-size:18px;font-weight:700;text-decoration:none;background:#FFD60A;color:#001D43}
 a.b.alt{background:none;color:#fff;border:2px solid #ffffff66}
 a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#tt{display:none;background:#fff;color:#001D43;border-radius:20px;padding:18px 18px 16px;flex-direction:column;gap:12px}
+.tt #tt{display:flex}.tt #nav{display:none}
+#tt h2{font-size:20px;line-height:1.25;font-weight:800}
+#tt ol{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;font-size:17px;line-height:1.35}
+#tt li{display:flex;gap:10px;align-items:flex-start}
+#tt i{flex:none;width:26px;height:26px;border-radius:50%;background:#001D43;color:#fff;font:700 14px/26px system-ui;text-align:center}
+#tt button{min-height:52px;border:0;border-radius:14px;background:#FFD60A;color:#001D43;font:700 17px system-ui,sans-serif}
+.ok{position:absolute;top:8px;right:16px;width:44px;display:none}.tt .ok{display:block}.tt main{padding-top:64px}
 p{font-size:15px;line-height:1.5;color:#c9d5e8}
-</style></head><body><main>
+</style></head><body><svg class="ok" viewBox="0 0 44 54" fill="none" stroke="#FFD60A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 50C24 46 32 32 32 8M22 17 32 6l10 11"/></svg><main>
 <header><img src="logo.png" alt="">Motora AI</header>
 <h1><span id="h1">Aracının sesini dinlet,</span> <b id="h2">arızayı tespit et</b></h1>
 <img class="hero" id="hero" src="hero_tr.webp" width="1170" height="990" alt="">
+<section id="tt"><h2 id="t0">İndirmek için tarayıcıda açın</h2>
+<ol><li><i>1</i><span id="t1">Sağ üstteki <b>•••</b> düğmesine basın</span></li><li><i>2</i><span id="t2"><b>Tarayıcıda aç</b>’ı seçin, mağaza kendiliğinden açılır</span></li></ol>
+<button id="kop" type="button">Bağlantıyı kopyala</button></section>
 <nav id="nav">
 <a class="b" id="ios" href="https://apps.apple.com/app/id6847238491">iPhone için indir</a>
 <a class="b" id="android" href="https://play.google.com/store/apps/details?id=com.birbey.carai">Android için indir</a>
@@ -38,9 +49,19 @@ if(!/^tr/i.test(navigator.language||'tr')){
  $('hero').src='hero_en.webp';$('ios').textContent='Get it for iPhone';$('android').textContent='Get it for Android';
  $('p').textContent='AI shows the likely fault. See a mechanic for a definite diagnosis.';
 }
+// TikTok kendi tarayıcısında mağaza bağlantılarını açmıyor: ziyaretçiye tarayıcıda açmayı göster.
+var tt=/musical_ly|trill|TikTok|BytedanceWebview|ByteLocale/i.test(ua),en=document.documentElement.lang==='en';
+if(tt){
+ document.documentElement.classList.add('tt');
+ if(en){$('t0').textContent='Open in your browser to download';$('t1').innerHTML='Tap <b>•••</b> at the top right';$('t2').innerHTML='Choose <b>Open in browser</b>, the store opens by itself';$('kop').textContent='Copy link';}
+ $('kop').onclick=function(){var u=location.href.split('?')[0],b=this,ok=function(){b.textContent=en?'Copied. Paste it in Safari or Chrome':'Kopyalandı. Safari veya Chrome’a yapıştırın'};
+  var el=document.createElement('textarea');el.value=u;document.body.appendChild(el);el.select();el.setSelectionRange(0,999);
+  var d=false;try{d=document.execCommand('copy')}catch(e){}el.remove();
+  if(d)ok();else if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok);};
+}
 if(ios)$('android').classList.add('alt');
 if(and){$('ios').classList.add('alt');$('nav').prepend($('android'));}
 // Telefona uygun mağazayı bir kez kendiliğinden aç; açılmazsa düğmeler durur.
 var seen=false;try{seen=sessionStorage.getItem('m');sessionStorage.setItem('m','1')}catch(e){}
-if((ios||and)&&!seen&&!/[?&]dur/.test(location.search))setTimeout(function(){location.href=$(ios?'ios':'android').href},1200);
+if((ios||and)&&!tt&&!seen&&!/[?&]dur/.test(location.search))setTimeout(function(){location.href=$(ios?'ios':'android').href},1200);
 </script></body></html>
